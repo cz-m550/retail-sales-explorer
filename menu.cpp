@@ -5,10 +5,12 @@
 #include <iostream>
 #include <string>
 
-void compareSorts(std::vector<Sale>& v1, std::vector<Sale>& v2, int n) {
+using namespace std::chrono;
+
+void compareSorts(std::vector<Sale>& v1, std::vector<Sale>& v2, SortBy field) {
   // Measure quicksort duration
   auto beg = high_resolution_clock::now();
-  quicksort(v1, n);
+  quickSort(v1, field);
   auto end = high_resolution_clock::now();
   auto quickDuration = duration_cast<milliseconds>(end - beg);
   std::cout << "Quicksort duration: " 
@@ -17,7 +19,7 @@ void compareSorts(std::vector<Sale>& v1, std::vector<Sale>& v2, int n) {
 
   // Measure merge sort duration
   beg = high_resolution_clock::now();
-  mergesort(v2, n);
+  mergeSort(v2, field);
   end = high_resolution_clock::now();
   auto mergeDuration = duration_cast<milliseconds>(end - beg);
   std::cout << "Merge sort duration: " 
@@ -28,26 +30,23 @@ void compareSorts(std::vector<Sale>& v1, std::vector<Sale>& v2, int n) {
 // Menu acts on sales vector, sorts it based on user input
 void menu(std::vector<Sale>& sales) {
   // Make copy of sales to test merge sort on
-  std::vector<Sale> = salesCopy;
+  std::vector<Sale> salesCopy = sales;
   // Get valid user input
   bool valid = false;
   std::string answer;
   std::cout << "Sort by quantity or by total line value?" << endl;
   while (!valid) {
     std::getline(std::cin, answer);
-    switch (answer) {
-      case 0:
-      case "quantity":
+    if (answer == "0" || answer == "quantity") {
         // Compare sorting algorithms
-        compareSorts(sales, salesCopy, 0);
+        compareSorts(sales, salesCopy, Quantity);
         valid = true;
-        break;
-      case 1:
-      case "total line value":
-        compareSorts(sales, salesCopy, 1);
+    }
+    else if (answer == "1" || answer == "total line value") {
+        compareSorts(sales, salesCopy, LineValue);
         valid = true;
-        break;
-      default:
+    }
+    else {
         std::cout << "Invalid input, please select quantity or total line value." << endl;
     }
   }
