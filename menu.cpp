@@ -1,5 +1,4 @@
 #include "menu.h"
-#include "Sales.h"
 #include "Sorting.h"
 #include "quickSort.h"
 #include <chrono>
