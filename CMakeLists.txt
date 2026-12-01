@@ -7,4 +7,5 @@ add_executable(retail_sales
         Sorting.cpp
         MergeSort.cpp
         quickSort.cpp
+        menu.cpp
 )
