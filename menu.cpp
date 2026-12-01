@@ -24,7 +24,21 @@ void menu(std::vector<Sale>& sales) {
         valid = true;
         break;
       default:
-        cout << "Invalid input, please select quantity or total line value." << endl;
+        std::cout << "Invalid input, please select quantity or total line value." << endl;
     }
+  }
+  unsigned int numDisplayed;
+  std::cout << "Select number of results you wish to view." << endl;
+  std::cin >> numDisplayed;
+  while (numDisplayed > sales.size()) {
+    std::cout << "Invalid input, please select a nonnegative integer less than or equal to the size of the sales vector." << endl;
+    std::cin >> numDisplayed;
+  }
+  
+  for (unsigned int i = 0; i < numDisplayed; i++) {
+    std::cout << sales.at(i).description
+      << " | qty: " << sales.at(i).quantity 
+      << " | unit: " << sales.at(i).unitPrice
+      << " | total: " << sales.at(i).lineValue << endl;
   }
 }
