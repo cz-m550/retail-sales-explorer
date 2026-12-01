@@ -2,10 +2,33 @@
 #include "Sales.h"
 #include "Sorting.h"
 #include "quickSort.h"
+#include <chrono>
 #include <iostream>
+
+void compareSorts(std::vector<Sale>& v1, std::vector<Sale>& v2, int n) {
+  // Measure quicksort duration
+  auto beg = high_resolution_clock::now();
+  quicksort(v1, n);
+  auto end = high_resolution_clock::now();
+  auto quickDuration = duration_cast<milliseconds>(end - beg);
+  std::cout << "Quicksort duration: " 
+    << quickDuration.count() 
+    << " milliseconds." << endl;
+
+  // Measure merge sort duration
+  beg = high_resolution_clock::now();
+  mergesort(v2, n);
+  end = high_resolution_clock::now();
+  auto mergeDuration = duration_cast<milliseconds>(end - beg);
+  std::cout << "Merge sort duration: " 
+    << mergeDuration.count() 
+    << " milliseconds." << endl;
+}
 
 // Menu acts on sales vector, sorts it based on user input
 void menu(std::vector<Sale>& sales) {
+  // Make copy of sales to test merge sort on
+  std::vector<Sale> = salesCopy;
   // Get valid user input
   bool valid = false;
   std::string answer;
@@ -15,12 +38,13 @@ void menu(std::vector<Sale>& sales) {
     switch (answer) {
       case 0:
       case "quantity":
-        quicksort(sales, 0);
+        // Compare sorting algorithms
+        compareSorts(sales, salesCopy, 0);
         valid = true;
         break;
       case 1:
       case "total line value":
-        quicksort(sales, 1);
+        compareSorts(sales, salesCopy, 1);
         valid = true;
         break;
       default:
