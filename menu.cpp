@@ -3,6 +3,7 @@
 #include "quickSort.h"
 #include <chrono>
 #include <iostream>
+#include <string>
 
 void compareSorts(std::vector<Sale>& v1, std::vector<Sale>& v2, int n) {
   // Measure quicksort duration
