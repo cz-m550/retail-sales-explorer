@@ -13,7 +13,7 @@ int main() {
   std::vector<Sale> sales;
 
   // Call loadData function to load values from csv file into sales vector
-  if (!loadData("../../../resources/Online_Retail.csv", sales)) {
+  if (!loadData("resources/Online_Retail.csv", sales)) {
       return 1;
   }
 
