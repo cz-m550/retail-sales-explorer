@@ -1,11 +1,12 @@
-#pragma once
+#include "menu.h"
 #include "Sales.h"
 #include "Sorting.h"
 #include "quickSort.h"
 #include <iostream>
-#include <string>
 
+// Menu acts on sales vector, sorts it based on user input
 void menu(std::vector<Sale>& sales) {
+  // Get valid user input
   bool valid = false;
   std::string answer;
   std::cout << "Sort by quantity or by price?" << endl;
@@ -23,7 +24,7 @@ void menu(std::vector<Sale>& sales) {
         valid = true;
         break;
       default:
-        cout << "Invalid input, please select quantity (0) or price (1)." << endl;
+        cout << "Invalid input, please select quantity or price." << endl;
     }
   }
 }
