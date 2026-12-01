@@ -34,7 +34,7 @@ void menu(std::vector<Sale>& sales) {
   std::string answer;
   std::cout << "Sort by quantity or by total line value?" << endl;
   while (!valid) {
-    std::cin >> answer;
+    std::getline(std::cin, answer);
     switch (answer) {
       case 0:
       case "quantity":
