@@ -1,0 +1,29 @@
+#pragma once
+#include "Sales.h"
+#include "Sorting.h"
+#include "quickSort.h"
+#include <iostream>
+#include <string>
+
+void menu(std::vector<Sale>& sales) {
+  bool valid = false;
+  std::string answer;
+  std::cout << "Sort by quantity or by price?" << endl;
+  while (!valid) {
+    std::cin >> answer;
+    switch (answer) {
+      case 0:
+      case "quantity":
+        quicksort(sales, 0);
+        valid = true;
+        break;
+      case 1:
+      case "price":
+        quicksort(sales, 1);
+        valid = true;
+        break;
+      default:
+        cout << "Invalid input, please select quantity (0) or price (1)." << endl;
+    }
+  }
+}
